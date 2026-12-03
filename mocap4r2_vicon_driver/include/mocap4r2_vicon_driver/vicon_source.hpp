@@ -59,13 +59,17 @@ struct ViconFrame
   std::vector<std::array<double, 3>> unlabeled_markers;
 };
 
+// Frame request method; older servers (e.g. Tracker 3.6) need ClientPull or ServerPush. 
+enum class StreamMode {ClientPull, ClientPullPreFetch, ServerPush};
+
 // Source of Vicon frames: the DataStream SDK, or a fake one in tests.
 class ViconSource
 {
 public:
   virtual ~ViconSource() = default;
   // Connect to host[:port]. Throws std::runtime_error on failure.
-  virtual void connect(const std::string & host, std::chrono::milliseconds timeout) = 0;
+  virtual void connect(
+    const std::string & host, std::chrono::milliseconds timeout, StreamMode mode) = 0;
   // Wait for the next frame. Returns false on timeout or when disconnected.
   virtual bool next_frame(ViconFrame & frame, std::chrono::milliseconds timeout) = 0;
   virtual bool connected() const = 0;
