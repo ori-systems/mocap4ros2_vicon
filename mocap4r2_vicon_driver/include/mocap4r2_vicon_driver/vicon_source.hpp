@@ -59,9 +59,7 @@ struct ViconFrame
   std::vector<std::array<double, 3>> unlabeled_markers;
 };
 
-// DataStream server frame request method. ClientPullPreFetch needs a
-// server that answers RequestNextFrame; older versions (e.g. Vicon Tracker 3.6) only
-// deliver frames with ClientPull or ServerPush.
+// Frame request method; older servers (e.g. Tracker 3.6) need ClientPull or ServerPush. 
 enum class StreamMode {ClientPull, ClientPullPreFetch, ServerPush};
 
 // Source of Vicon frames: the DataStream SDK, or a fake one in tests.

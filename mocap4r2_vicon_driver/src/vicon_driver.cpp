@@ -131,7 +131,7 @@ ViconDriver::acquisition_loop()
   uint64_t last = 0;
   bool first = true;
   while (running_) {
-    // Short timeout so that deactivation is never blocked by a silent server.
+    // Short timeout so that deactivation is never blocked by a silent server. (ClientPull/ServerPush can still block up to 1 s).
     if (!source_->next_frame(frame, std::chrono::milliseconds(100))) {
       if (!source_->connected()) {
         RCLCPP_ERROR_THROTTLE(get_logger(), *get_clock(), 5000, "connection to Vicon lost");

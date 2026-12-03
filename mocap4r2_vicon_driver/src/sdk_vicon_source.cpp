@@ -44,9 +44,7 @@ public:
     if (r != sdk::Result::Success) {
       throw std::runtime_error("cannot connect to Vicon DataStream at " + host);
     }
-    // ClientPullPreFetch (default) keeps GetFrame short, so it is never blocked by
-    // a silent server. With ClientPull and ServerPush the SDK may block up to 1 s per
-    // GetFrame when no frame arrives, which can delay deactivation by as much.
+    // ClientPull and ServerPush can block GetFrame for up to 1 s on a silent server.
     switch (mode) {
       case StreamMode::ClientPull:
         client_.SetStreamMode(sdk::StreamMode::ClientPull);
